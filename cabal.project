@@ -1,0 +1,5 @@
+packages: .
+with-compiler: ghc-9.12.4
+
+package aoc2026
+  optimization: 2

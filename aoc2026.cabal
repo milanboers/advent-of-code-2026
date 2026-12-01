@@ -1,0 +1,29 @@
+cabal-version:   3.12
+name:            aoc2026
+version:         0.1.0.0
+synopsis:        Advent of Code 2026 solutions in Haskell
+license:         MIT
+license-file:    LICENSE
+author:          Milan Boers
+copyright:       2026 Milan Boers
+build-type:      Simple
+extra-source-files: README.md, run-part
+
+common puzzle
+  default-language: GHC2024
+  ghc-options:
+    -Wall -Wcompat -Widentities -Wmissing-export-lists
+    -Wpartial-fields -Wredundant-constraints
+  build-depends:
+    base >= 4.20 && < 5,
+    containers
+
+executable day1-part1
+  import:         puzzle
+  hs-source-dirs: src/1
+  main-is:        part1.hs
+
+executable day1-part2
+  import:         puzzle
+  hs-source-dirs: src/1
+  main-is:        part2.hs

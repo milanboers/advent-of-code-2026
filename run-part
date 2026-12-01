@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+set -eu
+
+usage() {
+    printf 'Usage: %s DAY PART < input.txt\n       %s --configure\n' "$0" "$0" >&2
+    exit 2
+}
+
+configure() (
+    if [ ! -f aoc2026.cabal ]; then
+        echo "Run $0 from the project root." >&2
+        exit 1
+    fi
+
+    manifest=$(mktemp ./.aoc2026.cabal.XXXXXX)
+    trap 'rm -f "$manifest"' EXIT
+    cp -p aoc2026.cabal "$manifest"
+    # Keep top-level fields and stanzas other than puzzle executables.
+    awk '
+        /^[^[:space:]]/ && !/^--/ { executable = tolower($1) == "executable" }
+        !executable { print }
+    ' aoc2026.cabal > "$manifest"
+
+    for file in src/[0-9]*/part[12].hs; do
+        [ -f "$file" ] || continue
+        dir=${file%/*}
+        day=${dir##*/}
+        case $day in *[!0-9]*) continue ;; esac
+        part=${file##*/part}
+        printf '%s %s\n' "$day" "${part%.hs}"
+    done | LC_ALL=C sort -k1,1n -k2,2 | awk '
+        NR > 1 { print "" }
+        {
+            printf "executable day%s-part%s\n", $1, $2
+            print "  import:         puzzle"
+            printf "  hs-source-dirs: src/%s\n", $1
+            printf "  main-is:        part%s.hs\n", $2
+        }
+    ' >> "$manifest"
+
+    # Leave Cabal's build plan alone if the targets haven't changed.
+    if ! cmp -s "$manifest" aoc2026.cabal; then
+        mv "$manifest" aoc2026.cabal
+    fi
+)
+
+if [ "$#" -eq 1 ] && [ "$1" = --configure ]; then
+    configure
+    exit 0
+fi
+
+[ "$#" -eq 2 ] || usage
+case $1 in ''|*[!0-9]*) usage ;; esac
+case $2 in 1|2) ;; *) usage ;; esac
+
+source="src/$1/part$2.hs"
+if [ ! -f "$source" ]; then
+    echo "No puzzle script at $source" >&2
+    exit 1
+fi
+
+configure
+target="exe:day$1-part$2"
+cabal build "$target" </dev/null >&2
+binary=$(cabal list-bin "$target" </dev/null)
+TIMEFORMAT='Elapsed: %3Rs'
+time "$binary"

@@ -1,0 +1,12 @@
+# Puzzle inputs
+*.txt
+
+# Haskell build files
+dist-newstyle/
+/.ghc.environment.*
+/cabal.project.local
+*.hi
+*.o
+*.hie
+*.dyn_hi
+*.dyn_o
