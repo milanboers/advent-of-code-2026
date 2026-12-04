@@ -16,7 +16,8 @@ common puzzle
     -Wpartial-fields -Wredundant-constraints
   build-depends:
     base >= 4.20 && < 5,
-    containers
+    containers,
+    split
 
 executable day1-part1
   import:         puzzle
@@ -46,4 +47,14 @@ executable day3-part1
 executable day3-part2
   import:         puzzle
   hs-source-dirs: src/3
+  main-is:        part2.hs
+
+executable day4-part1
+  import:         puzzle
+  hs-source-dirs: src/4
+  main-is:        part1.hs
+
+executable day4-part2
+  import:         puzzle
+  hs-source-dirs: src/4
   main-is:        part2.hs
