@@ -58,3 +58,13 @@ executable day4-part2
   import:         puzzle
   hs-source-dirs: src/4
   main-is:        part2.hs
+
+executable day5-part1
+  import:         puzzle
+  hs-source-dirs: src/5
+  main-is:        part1.hs
+
+executable day5-part2
+  import:         puzzle
+  hs-source-dirs: src/5
+  main-is:        part2.hs
