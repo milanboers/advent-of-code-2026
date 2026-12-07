@@ -17,7 +17,8 @@ common puzzle
   build-depends:
     base >= 4.20 && < 5,
     containers,
-    split
+    split,
+    hmatrix
 
 executable day1-part1
   import:         puzzle
@@ -77,4 +78,14 @@ executable day6-part1
 executable day6-part2
   import:         puzzle
   hs-source-dirs: src/6
+  main-is:        part2.hs
+
+executable day7-part1
+  import:         puzzle
+  hs-source-dirs: src/7
+  main-is:        part1.hs
+
+executable day7-part2
+  import:         puzzle
+  hs-source-dirs: src/7
   main-is:        part2.hs
