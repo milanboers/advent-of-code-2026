@@ -18,7 +18,8 @@ common puzzle
     base >= 4.20 && < 5,
     containers,
     split,
-    hmatrix
+    hmatrix,
+    matrix
 
 executable day1-part1
   import:         puzzle
@@ -98,4 +99,14 @@ executable day8-part1
 executable day8-part2
   import:         puzzle
   hs-source-dirs: src/8
+  main-is:        part2.hs
+
+executable day9-part1
+  import:         puzzle
+  hs-source-dirs: src/9
+  main-is:        part1.hs
+
+executable day9-part2
+  import:         puzzle
+  hs-source-dirs: src/9
   main-is:        part2.hs
