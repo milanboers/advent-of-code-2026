@@ -120,3 +120,13 @@ executable day10-part2
   import:         puzzle
   hs-source-dirs: src/10
   main-is:        part2.hs
+
+executable day11-part1
+  import:         puzzle
+  hs-source-dirs: src/11
+  main-is:        part1.hs
+
+executable day11-part2
+  import:         puzzle
+  hs-source-dirs: src/11
+  main-is:        part2.hs
