@@ -19,7 +19,8 @@ common puzzle
     containers,
     split,
     hmatrix,
-    matrix
+    matrix,
+    search-algorithms
 
 executable day1-part1
   import:         puzzle
@@ -130,3 +131,8 @@ executable day11-part2
   import:         puzzle
   hs-source-dirs: src/11
   main-is:        part2.hs
+
+executable day12-part1
+  import:         puzzle
+  hs-source-dirs: src/12
+  main-is:        part1.hs
